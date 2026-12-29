@@ -1,0 +1,10 @@
+@layer theme, base;
+
+/* Application Theme Style */
+@import "./theme/light.css" layer(theme);
+@import "./theme/dark.css" layer(theme);
+
+/* Application Base Style */
+@import "./base/normalize.css" layer(base);
+@import "./base/typography.css" layer(base);
+@import "./base/layout.css" layer(base);

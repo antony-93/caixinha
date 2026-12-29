@@ -1,0 +1,10 @@
+:root {
+    --radius: 0.5rem;
+    --spacing: 1.125rem;
+}
+
+body {
+    min-height: 100dvh;
+
+    background-color: var(--bg-surface);
+}

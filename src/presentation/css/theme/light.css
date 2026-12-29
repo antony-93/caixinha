@@ -1,0 +1,10 @@
+:root {
+    color-scheme: light;
+
+    --primary: #1A1A1A;
+
+    --bg-surface: #FAFAFA;
+    --bg-elevated: #FFFFFF;
+
+    --border: #E6E6E6;
+}

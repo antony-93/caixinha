@@ -1,10 +1,16 @@
+import { DomainError } from "@/domain/errors/DomainError"
+
 export class Money {
     readonly cents: number
 
     constructor(cents: number) {
-        if (!Number.isSafeInteger(cents)) throw new Error("Centavos devem ser um número inteiro")
-
         this.cents = cents
+    }
+
+    static create(cents: number) {
+        if (!Number.isSafeInteger(cents)) throw new DomainError("Valor inválido")
+
+        return new Money(cents)
     }
 
     toDecimal() {

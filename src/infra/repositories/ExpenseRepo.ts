@@ -1,3 +1,4 @@
+import type { CategoryId } from "@/domain/entities/Category"
 import { Expense } from "@/domain/entities/Expense"
 import { Money } from "@/domain/object-values/Money"
 import type { CaixinhaDb } from "../database/dexie/client"
@@ -19,6 +20,13 @@ export class ExpenseRepo {
         return rows.map((row) => this.toDomain(row))
     }
 
+    async countByCategory(categoryId: CategoryId) {
+        return this.db.expense
+            .where("categoryId")
+            .equals(categoryId)
+            .count()
+    }
+
     async create(expense: Expense) {
         return this.db.expense.add(this.toRow(expense))
     }
@@ -28,7 +36,8 @@ export class ExpenseRepo {
             id: row.id,
             name: row.name,
             value: new Money(row.cents),
-            dueDate: row.dueDate
+            dueDate: row.dueDate,
+            category: row.categoryId
         })
     }
 
@@ -36,7 +45,8 @@ export class ExpenseRepo {
         return {
             name: expense.name,
             cents: expense.value.cents,
-            dueDate: expense.dueDate
+            dueDate: expense.dueDate,
+            categoryId: expense.category
         }
     }
 }

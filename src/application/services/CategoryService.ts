@@ -1,5 +1,7 @@
 import { Category, type CategoryId } from "@/domain/entities/Category"
 import type { CategoryRepo } from "@/infra/repositories/CategoryRepo"
+import type { ExpenseRepo } from "@/infra/repositories/ExpenseRepo"
+import { ConflictError } from "../errors/ConflictError"
 import { NotFoundError } from "../errors/NotFoundError"
 
 type CategoryInput = {
@@ -10,9 +12,11 @@ type CategoryInput = {
 
 export class CategoryService {
     private readonly categoryRepo: CategoryRepo
+    private readonly expenseRepo: ExpenseRepo
 
-    constructor(categoryRepo: CategoryRepo) {
+    constructor(categoryRepo: CategoryRepo, expenseRepo: ExpenseRepo) {
         this.categoryRepo = categoryRepo
+        this.expenseRepo = expenseRepo
     }
 
     list() {
@@ -42,8 +46,16 @@ export class CategoryService {
     }
 
     async delete(id: CategoryId) {
+        await this.ensureHasNoExpenses(id)
+
         const deleted = await this.categoryRepo.delete(id)
 
         if (!deleted) throw new NotFoundError("Categoria não encontrada")
+    }
+
+    private async ensureHasNoExpenses(id: CategoryId) {
+        const expenseCount = await this.expenseRepo.countByCategory(id)
+
+        if (expenseCount > 0) throw new ConflictError("A categoria não pode ser excluída porque possui despesas")
     }
 }

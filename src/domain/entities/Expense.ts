@@ -1,5 +1,6 @@
 import { DomainError } from "@/domain/errors/DomainError"
 import { Money } from "@/domain/object-values/Money"
+import type { CategoryId } from "./Category"
 
 export type ExpenseId = number
 
@@ -7,13 +8,15 @@ type ExpenseData = {
     name: string,
     value: Money,
     dueDate: Date,
+    category: CategoryId,
     id?: ExpenseId
 }
 
 type ExpenseInput = {
     name: string,
     cents: number,
-    dueDate: Date
+    dueDate: Date,
+    category: CategoryId
 }
 
 export class Expense {
@@ -21,11 +24,13 @@ export class Expense {
     private _name: string
     private _value: Money
     private _dueDate: Date
+    private _category: CategoryId
 
-    constructor({ name, value, dueDate, id }: ExpenseData) {
+    constructor({ name, value, dueDate, category, id }: ExpenseData) {
         this._name = name
         this._value = value
         this._dueDate = dueDate
+        this._category = category
 
         if (id) this._id = id
     }
@@ -37,11 +42,12 @@ export class Expense {
     }
 
     edit(input: ExpenseInput) {
-        const { name, value, dueDate } = Expense.validate(input)
+        const { name, value, dueDate, category } = Expense.validate(input)
 
         this._name = name
         this._value = value
         this._dueDate = dueDate
+        this._category = category
 
         return this
     }
@@ -54,7 +60,8 @@ export class Expense {
         return {
             name,
             value: Money.create(input.cents),
-            dueDate: input.dueDate
+            dueDate: input.dueDate,
+            category: input.category
         }
     }
 
@@ -74,5 +81,9 @@ export class Expense {
 
     get dueDate() {
         return this._dueDate
+    }
+
+    get category() {
+        return this._category
     }
 }

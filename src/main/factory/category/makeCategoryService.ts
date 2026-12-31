@@ -1,9 +1,10 @@
 import { CategoryService } from "@/application/services/CategoryService"
-import { db } from "@/infra/database/dexie/client"
-import { CategoryRepo } from "@/infra/repositories/CategoryRepo"
+import { makeExpenseRepo } from "../expense/makeExpenseRepo"
+import { makeCategoryRepo } from "./makeCategoryRepo"
 
 export const makeCategoryService = () => {
-    const categoryRepo = new CategoryRepo(db)
+    const categoryRepo = makeCategoryRepo()
+    const expenseRepo = makeExpenseRepo()
 
-    return new CategoryService(categoryRepo)
+    return new CategoryService(categoryRepo, expenseRepo)
 }

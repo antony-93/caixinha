@@ -3,6 +3,7 @@ export type ExpenseRow = {
     name: string
     cents: number
     dueDate: Date
+    categoryId: number
 }
 
-export const expenseStore = "++id, dueDate"
+export const expenseStore = "++id, dueDate, categoryId"

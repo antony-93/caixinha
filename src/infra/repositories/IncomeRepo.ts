@@ -1,5 +1,5 @@
 import { Income, type IncomeId } from "@/domain/entities/Income"
-import { Money } from "@/domain/object-values/Money"
+import { Money } from "@/domain/value-objects/Money"
 import type { CaixinhaDb } from "../database/dexie/client"
 import type { IncomeRow } from "../database/dexie/stores/incomeStore"
 

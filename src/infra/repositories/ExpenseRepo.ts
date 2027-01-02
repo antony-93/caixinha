@@ -1,6 +1,6 @@
 import type { CategoryId } from "@/domain/entities/Category"
 import { Expense } from "@/domain/entities/Expense"
-import { Money } from "@/domain/object-values/Money"
+import { Money } from "@/domain/value-objects/Money"
 import type { CaixinhaDb } from "../database/dexie/client"
 import type { ExpenseRow } from "../database/dexie/stores/expenseStore"
 

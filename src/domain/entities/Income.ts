@@ -1,5 +1,5 @@
 import { DomainError } from "@/domain/errors/DomainError"
-import { Money } from "@/domain/object-values/Money"
+import { Money } from "@/domain/value-objects/Money"
 
 export type IncomeId = number
 

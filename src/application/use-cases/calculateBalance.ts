@@ -1,6 +1,6 @@
 import type { ExpenseService } from "@/application/services/ExpenseService"
 import type { IncomeService } from "@/application/services/IncomeService"
-import { Money } from "@/domain/object-values/Money"
+import { Money } from "@/domain/value-objects/Money"
 
 export class CalculateBalanceUseCase {
     private readonly incomeService: IncomeService
